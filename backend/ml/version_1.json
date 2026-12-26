@@ -1,0 +1,11 @@
+{
+ "photos_india": {
+  "found": 0.8681,
+  "false_alarms": 0.7102
+ },
+ "cracks_india": {
+  "found": 0.7162,
+  "false_alarms": 0.6779
+ },
+ "india_accepted": 0.1136
+}

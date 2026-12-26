@@ -1,0 +1,138 @@
+{
+ "version": "2026-12-26",
+ "weights": 2107443,
+ "limits": [
+  0.55,
+  0.4,
+  0.7
+ ],
+ "training": {
+  "highway": 1778,
+  "phone": 630,
+  "india": 6165
+ },
+ "validation": {
+  "lane": {
+   "iou": 0.9589,
+   "precision": 0.9768,
+   "recall": 0.9812,
+   "f1": 0.979
+  },
+  "cracks": {
+   "iou": 0.1747,
+   "precision": 0.4663,
+   "recall": 0.2184,
+   "f1": 0.2974
+  },
+  "crack_share_correlation": 0.519,
+  "potholes": {
+   "iou": 0.3888,
+   "precision": 0.6833,
+   "recall": 0.4743,
+   "f1": 0.5599
+  },
+  "potholes_phone": {
+   "iou": 0.5992,
+   "precision": 0.7524,
+   "recall": 0.7463,
+   "f1": 0.7494
+  },
+  "photos": {
+   "photos": 159,
+   "with_pothole": 90,
+   "found": 0.6667,
+   "false_alarms": 0.1884
+  },
+  "photos_phone": {
+   "photos": 30,
+   "with_pothole": 30,
+   "found": 1.0,
+   "false_alarms": null
+  },
+  "photos_india": {
+   "photos": 617,
+   "with_damage": 134,
+   "found": 0.6866,
+   "false_alarms": 0.1718
+  },
+  "cracks_india": {
+   "photos": 617,
+   "with_damage": 227,
+   "found": 0.7313,
+   "false_alarms": 0.3282
+  }
+ },
+ "test": {
+  "lane": {
+   "iou": 0.9518,
+   "precision": 0.9705,
+   "recall": 0.9802,
+   "f1": 0.9753
+  },
+  "cracks": {
+   "iou": 0.2887,
+   "precision": 0.4994,
+   "recall": 0.4063,
+   "f1": 0.4481
+  },
+  "crack_share_correlation": 0.8461,
+  "potholes": {
+   "iou": 0.2378,
+   "precision": 0.3923,
+   "recall": 0.3765,
+   "f1": 0.3842
+  },
+  "potholes_phone": {
+   "iou": 0.6295,
+   "precision": 0.7795,
+   "recall": 0.7659,
+   "f1": 0.7726
+  },
+  "photos": {
+   "photos": 298,
+   "with_pothole": 67,
+   "found": 0.7164,
+   "false_alarms": 0.1732
+  },
+  "photos_phone": {
+   "photos": 60,
+   "with_pothole": 60,
+   "found": 1.0,
+   "false_alarms": null
+  },
+  "photos_india": {
+   "photos": 924,
+   "with_damage": 182,
+   "found": 0.7143,
+   "false_alarms": 0.1995
+  },
+  "cracks_india": {
+   "photos": 924,
+   "with_damage": 303,
+   "found": 0.7261,
+   "false_alarms": 0.351
+  }
+ },
+ "version_1": {
+  "photos_india": {
+   "found": 0.8681,
+   "false_alarms": 0.7102
+  },
+  "cracks_india": {
+   "found": 0.7162,
+   "false_alarms": 0.6779
+  },
+  "india_accepted": 0.1136
+ },
+ "check": {
+  "limit": 0.16,
+  "training": 3543,
+  "roads": 1282,
+  "roads_accepted": 0.9984,
+  "phone_accepted": 0.9667,
+  "india_accepted": 1.0,
+  "others": 300,
+  "others_rejected": 0.96,
+  "auc": 0.9989
+ }
+}

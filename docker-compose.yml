@@ -1,0 +1,44 @@
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: roadscan
+      MYSQL_USER: roadscan
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?copy .env.example to .env first}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      # 127.0.0.1 and not localhost: during its first setup MySQL answers only on the socket.
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u roadscan -p$$MYSQL_PASSWORD --silent"]
+      interval: 5s
+      retries: 30
+
+  app:
+    build: .
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    environment:
+      # "development" lets the login cookie work on http://localhost. Use production with HTTPS.
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      DATABASE_URL: mysql://roadscan:${MYSQL_PASSWORD}@db:3306/roadscan
+      JWT_SECRET: ${JWT_SECRET:?copy .env.example to .env first}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # HTTPS for phones and tablets in the same Wi-Fi: https://<IP address of this computer>:8408
+  https:
+    image: caddy:2-alpine
+    ports:
+      - "${HTTPS_PORT:-8408}:8443"
+    volumes:
+      - ./https/Caddyfile:/etc/caddy/Caddyfile:ro
+      - https_data:/data
+    depends_on:
+      - app
+
+volumes:
+  db_data:
+  https_data:
